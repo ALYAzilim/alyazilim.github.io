@@ -320,6 +320,7 @@
         .info-icon {
             width: 50px;
             height: 50px;
+            flex-shrink: 0;
             background: rgba(0, 229, 255, 0.1);
             border-radius: 50%;
             display: flex;
@@ -327,6 +328,17 @@
             justify-content: center;
             color: var(--cyan-glow);
             font-size: 18px;
+        }
+
+        .info-link {
+            color: var(--text-light);
+            text-decoration: none;
+            word-break: break-word;
+            transition: 0.3s;
+        }
+
+        .info-link:hover {
+            color: var(--cyan-glow);
         }
 
         .contact-form input, .contact-form textarea {
@@ -341,10 +353,26 @@
             transition: 0.3s;
         }
 
+        .contact-form input[type="hidden"] {
+            display: none;
+        }
+
         .contact-form input:focus, .contact-form textarea:focus {
             outline: none;
             border-color: var(--cyan-glow);
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        .form-status {
+            display: none;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            color: var(--text-light);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         .form-btn {
@@ -460,37 +488,66 @@
                     <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div>
                         <small style="color:var(--text-gray);">E-posta</small>
-                        <div style="font-weight:600;">info@alyayazilim.com</div>
+                        <div style="font-weight:600;">
+                            <a href="mailto:alyazilim.iletisim@gmail.com" class="info-link">alyazilim.iletisim@gmail.com</a>
+                        </div>
+                        <!-- info@alyazilim.com alan adını alıp kurduğunuzda aşağıdaki yorum işaretlerini kaldırın -->
+                        <!--
+                        <div style="font-weight:600; margin-top:4px;">
+                            <a href="mailto:info@alyazilim.com" class="info-link" style="color:var(--cyan-glow);">info@alyazilim.com</a>
+                        </div>
+                        -->
                     </div>
                 </div>
+                <!-- Telefon numaranızı eklemek istediğinizde aşağıdaki yorum işaretlerini kaldırıp numarayı yazın -->
+                <!--
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                     <div>
                         <small style="color:var(--text-gray);">Telefon</small>
-                        <div style="font-weight:600;">+90 (212) 555 01 00</div>
+                        <div style="font-weight:600;"></div>
                     </div>
                 </div>
+                -->
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div>
                         <small style="color:var(--text-gray);">Konum</small>
-                        <div style="font-weight:600;">Teknopark İstanbul, Türkiye</div>
+                        <div style="font-weight:600;">İstanbul/Türkiye</div>
                     </div>
                 </div>
             </div>
-            <div class="contact-form">
-                <input type="text" placeholder="Adınız Soyadınız" required>
-                <input type="email" placeholder="E-posta Adresiniz" required>
-                <input type="text" placeholder="Konu / Proje Türü">
-                <textarea rows="5" placeholder="Mesajınız ve Proje Detayları" required></textarea>
+            <form class="contact-form" action="https://formsubmit.co/alyazilim.iletisim@gmail.com" method="POST">
+                <div id="form-status" class="form-status">
+                    <i class="fa-solid fa-circle-check" style="color:var(--cyan-glow); margin-right:8px;"></i>
+                    Mesajınız gönderildi. En kısa sürede size dönüş yapılacaktır.
+                </div>
+                <input type="hidden" name="_subject" value="Alyazılım Web Sitesinden Yeni Mesaj">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://alyazilim.github.io/?gonderildi=1#iletisim">
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="text" name="Ad Soyad" placeholder="Adınız Soyadınız" required>
+                <input type="email" name="email" placeholder="E-posta Adresiniz" required>
+                <input type="text" name="Konu" placeholder="Konu / Proje Türü">
+                <textarea name="Mesaj" rows="5" placeholder="Mesajınız ve Proje Detayları" required></textarea>
                 <button type="submit" class="form-btn">Mesajı Gönder</button>
-            </div>
+            </form>
         </div>
     </section>
 
     <footer>
         <p>&copy; 2026 ALYA YAZILIM TEKNOLOJİLERİ. Tüm Hakları Saklıdır. | İstikbal Göklerde, Gelecek Yazılımda.</p>
     </footer>
+
+    <script>
+        if (new URLSearchParams(window.location.search).get('gonderildi') === '1') {
+            var statusBox = document.getElementById('form-status');
+            if (statusBox) {
+                statusBox.style.display = 'block';
+                history.replaceState(null, '', window.location.pathname + '#iletisim');
+            }
+        }
+    </script>
 
 </body>
 </html>
