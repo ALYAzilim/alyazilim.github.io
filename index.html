@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALYA YAZILIM | İstikbal Göklerde, Gelecek Yazılımda</title>
+    <title>Alyazılım | İstikbal Göklerde, Gelecek Yazılımda</title>
+    <link rel="icon" type="image/jpeg" href="alya-logo.JPEG">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -37,8 +38,8 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 20px 8%;
-            background: rgba(7, 12, 34, 0.9);
+            padding: 12px 8%;
+            background: rgba(7, 12, 34, 0.92);
             backdrop-filter: blur(10px);
             display: flex;
             justify-content: space-between;
@@ -50,26 +51,16 @@
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
+            text-decoration: none;
         }
 
-        .logo-icon {
-            font-size: 28px;
-            background: linear-gradient(135deg, var(--cyan-glow), var(--primary-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: bold;
+        .nav-logo {
+            height: 60px;
+            width: auto;
+            display: block;
+            border-radius: 6px;
+            mix-blend-mode: lighten;
         }
-
-        .logo-text {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        .logo-text span.al { color: var(--text-light); }
-        .logo-text span.ya { color: var(--amber-gold); }
-        .logo-text span.zilim { color: var(--text-light); }
 
         nav {
             display: flex;
@@ -108,6 +99,8 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 40px;
             padding: 120px 8% 60px 8%;
             background: radial-gradient(circle at 70% 30%, rgba(0, 102, 255, 0.15), transparent 50%),
                         radial-gradient(circle at 20% 80%, rgba(255, 144, 0, 0.1), transparent 40%);
@@ -117,6 +110,23 @@
         .hero-content {
             max-width: 650px;
             z-index: 2;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            mix-blend-mode: lighten;
         }
 
         .hero-tag {
@@ -368,11 +378,17 @@
         }
 
         @media (max-width: 768px) {
-            header { padding: 15px 5%; }
+            header { padding: 10px 5%; }
+            .nav-logo { height: 48px; }
             nav { display: none; }
-            .hero { padding: 140px 5% 60px 5%; text-align: center; }
-            .hero-btns { justify-content: center; }
+            .hero {
+                flex-direction: column;
+                padding: 110px 5% 60px 5%;
+                text-align: center;
+            }
+            .hero-btns { justify-content: center; flex-wrap: wrap; }
             .hero h1 { font-size: 38px; }
+            .hero-visual img { max-width: 340px; }
             .contact-container { grid-template-columns: 1fr; padding: 30px; }
         }
     </style>
@@ -380,10 +396,9 @@
 <body>
 
     <header>
-        <div class="logo-area">
-            <div class="logo-icon"><img src="logo.JPEG" alt="ALYA Yazılım Logo" style="height: 45px; width: auto; border-radius: 8px;"></div>
-            <div class="logo-text"><span class="al">AL</span><span class="ya">YA</span><span class="zilim">ZILIM</span></div>
-        </div>
+        <a href="#anasayfa" class="logo-area">
+            <img src="alya-logo.JPEG" alt="Alyazılım Logo" class="nav-logo">
+        </a>
         <nav>
             <a href="#anasayfa" class="active">Anasayfa</a>
             <a href="#hizmetler">Hizmetler</a>
@@ -401,6 +416,9 @@
                 <a href="#hizmetler" class="btn-primary">Çözümlerimizi Keşfet</a>
                 <a href="#iletisim" class="btn-secondary">Bizimle İletişime Geç</a>
             </div>
+        </div>
+        <div class="hero-visual">
+            <img src="alya-logo.JPEG" alt="Alyazılım logosu">
         </div>
     </section>
 
@@ -422,12 +440,12 @@
             </div>
             <div class="service-card">
                 <div class="service-icon"><i class="fa-solid fa-cloud"></i></div>
-                <h3>Bulut & DevOps Çözümleri</h3>
+                <h3>Bulut &amp; DevOps Çözümleri</h3>
                 <p>Güvenli veri altyapısı, kesintisiz çalışma ve bulut entegrasyon sistemleri.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
-                <h3>Yapay Zekâ & Ar-Ge</h3>
+                <h3>Yapay Zekâ &amp; Ar-Ge</h3>
                 <p>Veri analitiği, makine öğrenmesi ve iş süreçlerini otomatikleştiren akıllı algoritmalar.</p>
             </div>
         </div>
